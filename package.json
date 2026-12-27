@@ -1,5 +1,5 @@
 {
-  "name": "apple-music-region-check",
+  "name": "region-check-for-apple-music",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -7,7 +7,9 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "test:live": "node test/live.mjs",
-    "test:e2e": "node test/e2e.mjs"
+    "test:e2e": "node test/e2e.mjs",
+    "package": "sh scripts/package.sh",
+    "store:screenshots": "node scripts/store-screenshots.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.66.1"

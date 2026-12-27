@@ -10,7 +10,7 @@ import {
 import { Status, checkItem, lookupStatuses } from './lib/availability.js';
 
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
-const DEFAULT_TITLE = 'Apple Music Region Check';
+const DEFAULT_TITLE = 'Region Check for Apple Music';
 
 const BADGES = {
   [Status.AVAILABLE]: { text: '✓', color: '#1a7f37' },

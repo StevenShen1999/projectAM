@@ -11,6 +11,9 @@ import zlib
 from pathlib import Path
 
 SS = 4  # supersampling factor per axis
+# The Chrome Web Store asks for 96x96 artwork inside the 128x128 icon, with 16
+# transparent pixels on each side. Toolbar sizes use the full canvas.
+PADDING = {128: 16}
 
 BODY = (190, 40, 60)  # crimson side panels
 BODY_EDGE = (120, 20, 38)
@@ -83,6 +86,8 @@ def colour_at(x, y):
 def render(size):
     rows = []
     n = SS * SS
+    pad = PADDING.get(size, 0)
+    inner = size - 2 * pad
     for py in range(size):
         row = bytearray([0])  # filter type: none
         for px in range(size):
@@ -90,7 +95,9 @@ def render(size):
             hits = 0
             for sy in range(SS):
                 for sx in range(SS):
-                    colour = colour_at((px + (sx + 0.5) / SS) / size, (py + (sy + 0.5) / SS) / size)
+                    x = (px - pad + (sx + 0.5) / SS) / inner
+                    y = (py - pad + (sy + 0.5) / SS) / inner
+                    colour = colour_at(x, y) if 0 <= x <= 1 and 0 <= y <= 1 else None
                     if colour:
                         hits += 1
                         for c in range(3):
