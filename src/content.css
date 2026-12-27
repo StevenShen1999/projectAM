@@ -1,0 +1,18 @@
+.amrc-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-inline-start: 6px;
+  border-radius: 50%;
+  font: 700 11px/1 -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  color: #fff;
+  vertical-align: middle;
+  cursor: default;
+  user-select: none;
+}
+.amrc-mark[data-status='available'] { background: #1a7f37; }
+.amrc-mark[data-status='unavailable'] { background: #cf222e; }
+.amrc-mark[data-status='unknown'] { background: #9a6700; }

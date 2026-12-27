@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Apple Music Region Check</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <label for="region">Friend's region</label>
+      <input id="region" maxlength="2" size="2" spellcheck="false" autocomplete="off" />
+      <span id="region-name"></span>
+    </header>
+
+    <section id="current" class="result" aria-live="polite"></section>
+
+    <section class="paste">
+      <label for="link">Check another link</label>
+      <input id="link" type="url" placeholder="https://music.apple.com/…" autocomplete="off" />
+      <div id="pasted" class="result" aria-live="polite"></div>
+    </section>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

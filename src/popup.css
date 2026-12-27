@@ -1,0 +1,84 @@
+:root {
+  color-scheme: light dark;
+  --fg: #1f2328;
+  --muted: #656d76;
+  --line: #d0d7de;
+  --bg: #ffffff;
+  --ok: #1a7f37;
+  --no: #cf222e;
+  --maybe: #9a6700;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #e6edf3;
+    --muted: #8d96a0;
+    --line: #30363d;
+    --bg: #0d1117;
+    --ok: #3fb950;
+    --no: #f85149;
+    --maybe: #d29922;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  width: 320px;
+  margin: 0;
+  padding: 12px 14px 14px;
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+label { color: var(--muted); }
+input {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+#region { width: 38px; text-align: center; text-transform: uppercase; }
+#region-name { color: var(--muted); }
+.result { min-height: 20px; }
+#current { padding: 12px 0; }
+.verdict { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+}
+.badge.available { background: var(--ok); }
+.badge.unavailable { background: var(--no); }
+.badge.unknown { background: var(--maybe); }
+.detail { margin: 6px 0 0 36px; color: var(--muted); font-size: 12px; }
+.hint { color: var(--muted); }
+button {
+  margin: 8px 0 0 36px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+button:hover { border-color: var(--muted); }
+.paste { border-top: 1px solid var(--line); padding-top: 10px; }
+.paste label { display: block; margin-bottom: 4px; }
+#link { width: 100%; }
+#pasted { padding-top: 10px; }
+#pasted:empty { display: none; }
