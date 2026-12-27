@@ -6,14 +6,14 @@
 ## Steps
 
 1. Register at <https://chrome.google.com/webstore/devconsole>. Google charges a one-time fee and requires two-step verification on the account.
-2. Run `npm run package`. It writes `dist/region-check-for-apple-music-<version>.zip`.
-3. In the dashboard, choose **New item** and upload the zip.
+2. Run `npm run package`. It writes `dist/region-check-for-apple-music-<version>-chrome.zip`.
+3. In the dashboard, choose **New item** and upload the `-chrome.zip` file.
 4. Fill in the **Store listing** tab from the table below.
 5. Fill in the **Privacy** tab from the answers below.
 6. On the **Distribution** tab choose **Unlisted**, free, all regions.
 7. Submit for review. Google emails the result.
 
-To ship an update: raise `version` in `manifest.json`, run `npm run package`, upload the new zip to the same item.
+To ship an update: raise `version` in `manifest.json`, run `npm run package`, upload the new `-chrome.zip` to the same item.
 
 ## Store listing tab
 
